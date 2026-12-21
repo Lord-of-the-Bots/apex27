@@ -243,7 +243,7 @@
                   "Formula": {
                     "JSExt": 1,
                     "Interpreter": 1,
-                    "Expression": "return h2timingMode()?(a27t(189)):(a27multi()&&a27race()?a27t(136):a27topBestLabel());"
+                    "Expression": "return h2timingMode()?a27t(135):a27multi()&&a27race()?a27t(136):a27topBestLabel();"
                   },
                   "Mode": 2
                 },
@@ -275,7 +275,7 @@
                   "Formula": {
                     "JSExt": 1,
                     "Interpreter": 1,
-                    "Expression": "return !h2timingMode()&&(true);"
+                    "Expression": "return !h2timingMode()||h2simStandalonePosition();"
                   },
                   "Mode": 2
                 }
@@ -306,7 +306,7 @@
                   "Formula": {
                     "JSExt": 1,
                     "Interpreter": 1,
-                    "Expression": "return h2timingMode()?(a27runTime()):(a27positionClass());"
+                    "Expression": "return h2timingMode()?a27position():a27positionClass();"
                   },
                   "Mode": 2
                 },
@@ -338,7 +338,7 @@
                   "Formula": {
                     "JSExt": 1,
                     "Interpreter": 1,
-                    "Expression": "return !h2timingMode()&&(true);"
+                    "Expression": "return !h2timingMode()||h2simStandalonePosition();"
                   },
                   "Mode": 2
                 }
@@ -1542,7 +1542,7 @@
                   "Formula": {
                     "JSExt": 1,
                     "Interpreter": 1,
-                    "Expression": "return (function(){var s=a27flagPrimary(),n=25;while(n>17&&a27trafficShort(s,270/n)!==s)n--;return n;})();"
+                    "Expression": "return (function(){var s=a27flagPrimary(),n=s===a27t(101)?19:25;while(n>17&&a27trafficShort(s,270/n)!==s)n--;return n;})();"
                   },
                   "Mode": 2
                 }
@@ -2627,7 +2627,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceCriticalInk(-5);"
+                        "Expression": "return h2raceCriticalInk(-5,true);"
                       },
                       "Mode": 2
                     },
@@ -2643,7 +2643,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceRowsCount()===11?24:(a27largeTraffic()?43:40);"
+                        "Expression": "return h2raceGapSize(-5);"
                       },
                       "Mode": 2
                     },
@@ -2697,7 +2697,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27trafficShort(h2raceText(-5,'meta')||h2raceRole(-5),a27largeTraffic()?20:23);"
+                        "Expression": "return h2driverStatus(-5);"
                       },
                       "Mode": 2
                     },
@@ -3982,7 +3982,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceCriticalInk(-4);"
+                        "Expression": "return h2raceCriticalInk(-4,true);"
                       },
                       "Mode": 2
                     },
@@ -3998,7 +3998,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceRowsCount()===11?24:(a27largeTraffic()?43:40);"
+                        "Expression": "return h2raceGapSize(-4);"
                       },
                       "Mode": 2
                     },
@@ -4052,7 +4052,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27trafficShort(h2raceText(-4,'meta')||h2raceRole(-4),a27largeTraffic()?20:23);"
+                        "Expression": "return h2driverStatus(-4);"
                       },
                       "Mode": 2
                     },
@@ -5337,7 +5337,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceCriticalInk(-3);"
+                        "Expression": "return h2raceCriticalInk(-3,true);"
                       },
                       "Mode": 2
                     },
@@ -5353,7 +5353,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceRowsCount()===11?24:(a27largeTraffic()?43:40);"
+                        "Expression": "return h2raceGapSize(-3);"
                       },
                       "Mode": 2
                     },
@@ -5407,7 +5407,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27trafficShort(h2raceText(-3,'meta')||h2raceRole(-3),a27largeTraffic()?20:23);"
+                        "Expression": "return h2driverStatus(-3);"
                       },
                       "Mode": 2
                     },
@@ -6692,7 +6692,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceCriticalInk(-2);"
+                        "Expression": "return h2raceCriticalInk(-2,true);"
                       },
                       "Mode": 2
                     },
@@ -6708,7 +6708,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceRowsCount()===11?24:(a27largeTraffic()?43:40);"
+                        "Expression": "return h2raceGapSize(-2);"
                       },
                       "Mode": 2
                     },
@@ -6762,7 +6762,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27trafficShort(h2raceText(-2,'meta')||h2raceRole(-2),a27largeTraffic()?20:23);"
+                        "Expression": "return h2driverStatus(-2);"
                       },
                       "Mode": 2
                     },
@@ -8047,7 +8047,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceCriticalInk(-1);"
+                        "Expression": "return h2raceCriticalInk(-1,true);"
                       },
                       "Mode": 2
                     },
@@ -8063,7 +8063,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceRowsCount()===11?24:(a27largeTraffic()?43:40);"
+                        "Expression": "return h2raceGapSize(-1);"
                       },
                       "Mode": 2
                     },
@@ -8117,7 +8117,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27trafficShort(h2raceText(-1,'meta')||h2raceRole(-1),a27largeTraffic()?20:23);"
+                        "Expression": "return h2driverStatus(-1);"
                       },
                       "Mode": 2
                     },
@@ -9402,7 +9402,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceCriticalInk(0);"
+                        "Expression": "return h2raceCriticalInk(0,true);"
                       },
                       "Mode": 2
                     },
@@ -9418,7 +9418,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceRowsCount()===11?24:(a27largeTraffic()?43:40);"
+                        "Expression": "return h2raceGapSize(0);"
                       },
                       "Mode": 2
                     },
@@ -9472,7 +9472,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27trafficShort(h2raceText(0,'meta')||h2raceRole(0),a27largeTraffic()?20:23);"
+                        "Expression": "return h2driverStatus(0);"
                       },
                       "Mode": 2
                     },
@@ -10757,7 +10757,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceCriticalInk(1);"
+                        "Expression": "return h2raceCriticalInk(1,true);"
                       },
                       "Mode": 2
                     },
@@ -10773,7 +10773,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceRowsCount()===11?24:(a27largeTraffic()?43:40);"
+                        "Expression": "return h2raceGapSize(1);"
                       },
                       "Mode": 2
                     },
@@ -10827,7 +10827,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27trafficShort(h2raceText(1,'meta')||h2raceRole(1),a27largeTraffic()?20:23);"
+                        "Expression": "return h2driverStatus(1);"
                       },
                       "Mode": 2
                     },
@@ -12112,7 +12112,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceCriticalInk(2);"
+                        "Expression": "return h2raceCriticalInk(2,true);"
                       },
                       "Mode": 2
                     },
@@ -12128,7 +12128,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceRowsCount()===11?24:(a27largeTraffic()?43:40);"
+                        "Expression": "return h2raceGapSize(2);"
                       },
                       "Mode": 2
                     },
@@ -12182,7 +12182,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27trafficShort(h2raceText(2,'meta')||h2raceRole(2),a27largeTraffic()?20:23);"
+                        "Expression": "return h2driverStatus(2);"
                       },
                       "Mode": 2
                     },
@@ -13467,7 +13467,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceCriticalInk(3);"
+                        "Expression": "return h2raceCriticalInk(3,true);"
                       },
                       "Mode": 2
                     },
@@ -13483,7 +13483,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceRowsCount()===11?24:(a27largeTraffic()?43:40);"
+                        "Expression": "return h2raceGapSize(3);"
                       },
                       "Mode": 2
                     },
@@ -13537,7 +13537,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27trafficShort(h2raceText(3,'meta')||h2raceRole(3),a27largeTraffic()?20:23);"
+                        "Expression": "return h2driverStatus(3);"
                       },
                       "Mode": 2
                     },
@@ -14822,7 +14822,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceCriticalInk(4);"
+                        "Expression": "return h2raceCriticalInk(4,true);"
                       },
                       "Mode": 2
                     },
@@ -14838,7 +14838,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceRowsCount()===11?24:(a27largeTraffic()?43:40);"
+                        "Expression": "return h2raceGapSize(4);"
                       },
                       "Mode": 2
                     },
@@ -14892,7 +14892,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27trafficShort(h2raceText(4,'meta')||h2raceRole(4),a27largeTraffic()?20:23);"
+                        "Expression": "return h2driverStatus(4);"
                       },
                       "Mode": 2
                     },
@@ -16177,7 +16177,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceCriticalInk(5);"
+                        "Expression": "return h2raceCriticalInk(5,true);"
                       },
                       "Mode": 2
                     },
@@ -16193,7 +16193,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return h2raceRowsCount()===11?24:(a27largeTraffic()?43:40);"
+                        "Expression": "return h2raceGapSize(5);"
                       },
                       "Mode": 2
                     },
@@ -16247,7 +16247,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27trafficShort(h2raceText(5,'meta')||h2raceRole(5),a27largeTraffic()?20:23);"
+                        "Expression": "return h2driverStatus(5);"
                       },
                       "Mode": 2
                     },
@@ -17070,7 +17070,15 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27traffic()?220:(874);"
+                        "Expression": "return a27race()?636:a27traffic()?220:874;"
+                      },
+                      "Mode": 2
+                    },
+                    "Top": {
+                      "Formula": {
+                        "JSExt": 1,
+                        "Interpreter": 1,
+                        "Expression": "return a27race()?360:122;"
                       },
                       "Mode": 2
                     }
@@ -17133,7 +17141,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27traffic()?135:(140);"
+                        "Expression": "return a27race()?365:(a27traffic()?135:(140));"
                       },
                       "Mode": 2
                     },
@@ -17141,7 +17149,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27traffic()?28:(35);"
+                        "Expression": "return a27race()?26:(a27traffic()?28:(35));"
                       },
                       "Mode": 2
                     },
@@ -17149,7 +17157,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27traffic()?18:(24);"
+                        "Expression": "return a27race()?18:(a27traffic()?18:(24));"
                       },
                       "Mode": 2
                     }
@@ -17212,7 +17220,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27traffic()?64:(a27time(a27d('CurrentLapTime'),true).length>8?90:108);"
+                        "Expression": "return a27race()?60:(a27traffic()?64:(a27time(a27d('CurrentLapTime'),true).length>8?90:108));"
                       },
                       "Mode": 2
                     },
@@ -17228,7 +17236,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27traffic()?170:(188);"
+                        "Expression": "return a27race()?391:(a27traffic()?170:(188));"
                       },
                       "Mode": 2
                     },
@@ -17244,7 +17252,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27traffic()?84:(139);"
+                        "Expression": "return a27race()?78:(a27traffic()?84:(139));"
                       },
                       "Mode": 2
                     }
@@ -18792,6 +18800,14 @@
                         "Expression": "return a27traffic()?16:(19);"
                       },
                       "Mode": 2
+                    },
+                    "Visible": {
+                      "Formula": {
+                        "JSExt": 1,
+                        "Interpreter": 1,
+                        "Expression": "return !a27race();"
+                      },
+                      "Mode": 2
                     }
                   }
                 },
@@ -18878,6 +18894,14 @@
                         "Expression": "return a27traffic()?32:43;"
                       },
                       "Mode": 2
+                    },
+                    "Visible": {
+                      "Formula": {
+                        "JSExt": 1,
+                        "Interpreter": 1,
+                        "Expression": "return !a27race();"
+                      },
+                      "Mode": 2
                     }
                   }
                 },
@@ -18929,7 +18953,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return true;"
+                        "Expression": "return !a27race();"
                       },
                       "Mode": 2
                     },
@@ -19023,7 +19047,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return true;"
+                        "Expression": "return !a27race();"
                       },
                       "Mode": 2
                     },
@@ -19117,7 +19141,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return true;"
+                        "Expression": "return !a27race();"
                       },
                       "Mode": 2
                     },
@@ -19211,7 +19235,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return true;"
+                        "Expression": "return !a27race();"
                       },
                       "Mode": 2
                     },
@@ -19305,7 +19329,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return true;"
+                        "Expression": "return !a27race();"
                       },
                       "Mode": 2
                     },
@@ -19399,7 +19423,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return true;"
+                        "Expression": "return !a27race();"
                       },
                       "Mode": 2
                     },
@@ -19493,7 +19517,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return true;"
+                        "Expression": "return !a27race();"
                       },
                       "Mode": 2
                     },
@@ -19563,7 +19587,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return true;"
+                        "Expression": "return !a27race();"
                       },
                       "Mode": 2
                     },
@@ -19593,7 +19617,7 @@
                   "Formula": {
                     "JSExt": 1,
                     "Interpreter": 1,
-                    "Expression": "return !a27stage()&&!a27race();"
+                    "Expression": "return !a27stage()&&(!a27race()||(!a27ir()&&!a27traffic()));"
                   },
                   "Mode": 2
                 }
@@ -19658,7 +19682,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27t(197);"
+                        "Expression": "return h2fuelTitle();"
                       },
                       "Mode": 2
                     },
@@ -19924,7 +19948,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27fuel().remaining!==null&&a27fuel().margin!==null?(a27fuel().remaining === null ? a27t(159) : a27fuel().add > 0 ? (a27f1()?a27t(43):a27t(47)) : a27t(168)):a27fuel().rate!==null?a27t(177):a27fuelState()[0];"
+                        "Expression": "return a27fuel().margin!==null?(a27fuel().add>0?(a27f1()?a27t(43):a27t(47)):a27t(168)):a27fuel().rate!==null?a27t(177):'';"
                       },
                       "Mode": 2
                     },
@@ -19970,7 +19994,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27fuel().remaining!==null&&a27fuel().margin!==null?(a27fuel().remaining === null ? a27num(a27fuel().reserve,1,' '+a27unit()) : a27fuel().add > 0 ? a27num(a27fuel().add,1,' '+a27unit()) : a27signed(a27fuel().margin,1,' '+a27unit())):a27num(a27fuel().rate,2,' '+a27unit()+a27t(8));"
+                        "Expression": "return a27fuelDecision();"
                       },
                       "Mode": 2
                     },
@@ -20079,6 +20103,14 @@
                         "JSExt": 1,
                         "Interpreter": 1,
                         "Expression": "return a27font();"
+                      },
+                      "Mode": 2
+                    },
+                    "FontSize": {
+                      "Formula": {
+                        "JSExt": 1,
+                        "Interpreter": 1,
+                        "Expression": "return a27fuelState()[0]===a27t(164)&&a27fuelState()[0].length>30?14:16;"
                       },
                       "Mode": 2
                     }
@@ -21189,61 +21221,6 @@
                         "JSExt": 1,
                         "Interpreter": 1,
                         "Expression": "return 420*(a27progress()||0);"
-                      },
-                      "Mode": 2
-                    }
-                  }
-                },
-                {
-                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-                  "Name": "Map note",
-                  "Left": 1116,
-                  "Top": 721,
-                  "Width": 420,
-                  "Height": 24,
-                  "Visible": true,
-                  "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 500,
-                  "BackgroundColor": "#00FFFFFF",
-                  "IsTextItem": true,
-                  "Font": "Segoe UI",
-                  "FontWeight": "Normal",
-                  "FontSize": 13,
-                  "Text": "Map builds as you drive the track",
-                  "TextColor": "#FF96A6B4",
-                  "HorizontalAlignment": 0,
-                  "VerticalAlignment": 1,
-                  "TextWrapping": 0,
-                  "Bindings": {
-                    "TextColor": {
-                      "Formula": {
-                        "JSExt": 1,
-                        "Interpreter": 1,
-                        "Expression": "return a27color(\"#FF96A6B4\");"
-                      },
-                      "Mode": 2
-                    },
-                    "BackgroundColor": {
-                      "Formula": {
-                        "JSExt": 1,
-                        "Interpreter": 1,
-                        "Expression": "return a27color(\"#00FFFFFF\");"
-                      },
-                      "Mode": 2
-                    },
-                    "Text": {
-                      "Formula": {
-                        "JSExt": 1,
-                        "Interpreter": 1,
-                        "Expression": "return a27t(85);"
-                      },
-                      "Mode": 2
-                    },
-                    "Font": {
-                      "Formula": {
-                        "JSExt": 1,
-                        "Interpreter": 1,
-                        "Expression": "return a27font();"
                       },
                       "Mode": 2
                     }
@@ -23298,7 +23275,7 @@
                   "Formula": {
                     "JSExt": 1,
                     "Interpreter": 1,
-                    "Expression": "return a27ir()?h2liveDeltaTitle():(a27race()&&a27reference().session?h2raceDeltaTitle():(!a27stage()&&a27reference().kind===\"tracker\"?('Δ / SIMHUB'):(a27stage()?a27t(146):!a27knownTrack()?a27t(27):a27reference().session ? a27t(26) : a27t(25))));"
+                    "Expression": "return h2liveDeltaTitle();"
                   },
                   "Mode": 2
                 },
@@ -23517,7 +23494,7 @@
                   "Formula": {
                     "JSExt": 1,
                     "Interpreter": 1,
-                    "Expression": "return !h2timingMode()&&(h2timingMode()&&h2sectorData().available?(true):(!a27stage()&&((!a27stage())&&(!a27strategy()))));"
+                    "Expression": "return !h2timingMode()&&!a27stage();"
                   },
                   "Mode": 2
                 },
@@ -23564,7 +23541,7 @@
                   "Formula": {
                     "JSExt": 1,
                     "Interpreter": 1,
-                    "Expression": "return !h2timingMode()&&(h2timingMode()&&h2sectorData().available?(true):(!a27stage()&&((!a27stage())&&(!a27strategy()))));"
+                    "Expression": "return !h2timingMode()&&!a27stage()&&!a27strategy();"
                   },
                   "Mode": 2
                 },
@@ -23875,7 +23852,7 @@
                   "Left": 560.0,
                   "Top": 122.0,
                   "Width": 518.0,
-                  "Height": 220.0,
+                  "Height": 55,
                   "Visible": true,
                   "IsRectangleItem": true,
                   "BackgroundColor": "#FF080C10",
@@ -23900,73 +23877,18 @@
                 },
                 {
                   "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-                  "Name": "Strategy title",
-                  "Left": 581.4344827586207,
-                  "Top": 134.05479452054794,
-                  "Width": 469.77241379310345,
-                  "Height": 31.141552511415522,
-                  "Visible": true,
-                  "IsTextItem": true,
-                  "BackgroundColor": "#00FFFFFF",
-                  "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 500,
-                  "Font": "Segoe UI",
-                  "FontSize": 21.43448275862069,
-                  "FontWeight": "Bold",
-                  "Text": "PIT / ENERGY",
-                  "TextColor": "#FF96A6B4",
-                  "HorizontalAlignment": 0,
-                  "VerticalAlignment": 1,
-                  "TextWrapping": 0,
-                  "Bindings": {
-                    "TextColor": {
-                      "Formula": {
-                        "JSExt": 1,
-                        "Interpreter": 1,
-                        "Expression": "return a27color(\"#FF96A6B4\");"
-                      },
-                      "Mode": 2
-                    },
-                    "BackgroundColor": {
-                      "Formula": {
-                        "JSExt": 1,
-                        "Interpreter": 1,
-                        "Expression": "return a27color(\"#00FFFFFF\");"
-                      },
-                      "Mode": 2
-                    },
-                    "Text": {
-                      "Formula": {
-                        "JSExt": 1,
-                        "Interpreter": 1,
-                        "Expression": "return a27t(126);"
-                      },
-                      "Mode": 2
-                    },
-                    "Font": {
-                      "Formula": {
-                        "JSExt": 1,
-                        "Interpreter": 1,
-                        "Expression": "return a27font();"
-                      },
-                      "Mode": 2
-                    }
-                  }
-                },
-                {
-                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
                   "Name": "Strategy penalty",
-                  "Left": 581.4344827586207,
-                  "Top": 175.2420091324201,
-                  "Width": 469.77241379310345,
-                  "Height": 44.20091324200913,
+                  "Left": 581,
+                  "Top": 130,
+                  "Width": 475,
+                  "Height": 39,
                   "Visible": true,
                   "IsTextItem": true,
                   "BackgroundColor": "#00FFFFFF",
                   "RenderingSkip": 0,
                   "MinimumRefreshIntervalMS": 100,
                   "Font": "Segoe UI",
-                  "FontSize": 25.00689655172414,
+                  "FontSize": 21,
                   "FontWeight": "Bold",
                   "Text": "—",
                   "TextColor": "#FFFFB35C",
@@ -23978,7 +23900,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27penalty()!==''?a27penalty():a27mandatoryPit()!==''?a27mandatoryPit():a27t(34);"
+                        "Expression": "return a27penalty()||a27mandatoryPit();"
                       },
                       "Mode": 2
                     },
@@ -24005,23 +23927,47 @@
                         "Expression": "return a27font();"
                       },
                       "Mode": 2
+                    },
+                    "Top": {
+                      "Formula": {
+                        "JSExt": 1,
+                        "Interpreter": 1,
+                        "Expression": "return h2twoPitAlerts()?125:130;"
+                      },
+                      "Mode": 2
+                    },
+                    "Height": {
+                      "Formula": {
+                        "JSExt": 1,
+                        "Interpreter": 1,
+                        "Expression": "return h2twoPitAlerts()?25:39;"
+                      },
+                      "Mode": 2
+                    },
+                    "FontSize": {
+                      "Formula": {
+                        "JSExt": 1,
+                        "Interpreter": 1,
+                        "Expression": "return h2twoPitAlerts()?17:21;"
+                      },
+                      "Mode": 2
                     }
                   }
                 },
                 {
                   "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
                   "Name": "Strategy second",
-                  "Left": 581.4344827586207,
-                  "Top": 229.48858447488584,
-                  "Width": 469.77241379310345,
-                  "Height": 44.20091324200913,
+                  "Left": 581,
+                  "Top": 150,
+                  "Width": 475,
+                  "Height": 25,
                   "Visible": true,
                   "IsTextItem": true,
                   "BackgroundColor": "#00FFFFFF",
                   "RenderingSkip": 0,
                   "MinimumRefreshIntervalMS": 100,
                   "Font": "Segoe UI",
-                  "FontSize": 25.9,
+                  "FontSize": 17,
                   "FontWeight": "Bold",
                   "Text": "—",
                   "TextColor": "#FF8CCEFF",
@@ -24033,7 +23979,7 @@
                       "Formula": {
                         "JSExt": 1,
                         "Interpreter": 1,
-                        "Expression": "return a27energy()!==null?a27num(a27energy(),1,'%'):a27penalty()!==''?a27mandatoryPit():'';"
+                        "Expression": "return a27penalty()!==''?a27mandatoryPit():'';"
                       },
                       "Mode": 2
                     },
@@ -24042,61 +23988,6 @@
                         "JSExt": 1,
                         "Interpreter": 1,
                         "Expression": "return a27color(\"#FF8CCEFF\");"
-                      },
-                      "Mode": 2
-                    },
-                    "BackgroundColor": {
-                      "Formula": {
-                        "JSExt": 1,
-                        "Interpreter": 1,
-                        "Expression": "return a27color(\"#00FFFFFF\");"
-                      },
-                      "Mode": 2
-                    },
-                    "Font": {
-                      "Formula": {
-                        "JSExt": 1,
-                        "Interpreter": 1,
-                        "Expression": "return a27font();"
-                      },
-                      "Mode": 2
-                    }
-                  }
-                },
-                {
-                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-                  "Name": "Strategy note",
-                  "Left": 581.4344827586207,
-                  "Top": 292.7762557077625,
-                  "Width": 469.77241379310345,
-                  "Height": 29.1324200913242,
-                  "Visible": true,
-                  "IsTextItem": true,
-                  "BackgroundColor": "#00FFFFFF",
-                  "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 100,
-                  "Font": "Segoe UI",
-                  "FontSize": 16.96896551724138,
-                  "FontWeight": "Normal",
-                  "Text": "",
-                  "TextColor": "#FF96A6B4",
-                  "HorizontalAlignment": 0,
-                  "VerticalAlignment": 1,
-                  "TextWrapping": 0,
-                  "Bindings": {
-                    "Text": {
-                      "Formula": {
-                        "JSExt": 1,
-                        "Interpreter": 1,
-                        "Expression": "return a27penalty()!==''&&a27mandatoryPit()!==''?a27mandatoryPit():a27energy()!==null?a27t(152):a27t(220);"
-                      },
-                      "Mode": 2
-                    },
-                    "TextColor": {
-                      "Formula": {
-                        "JSExt": 1,
-                        "Interpreter": 1,
-                        "Expression": "return a27color(\"#FF96A6B4\");"
                       },
                       "Mode": 2
                     },
@@ -24126,7 +24017,7 @@
                   "Formula": {
                     "JSExt": 1,
                     "Interpreter": 1,
-                    "Expression": "return !h2timingMode()&&(!(h2timingMode()&&h2sectorData().available)&&(!a27stage()&&(a27strategy()&&!a27stage())));"
+                    "Expression": "return a27race()&&!a27stage()&&a27strategy();"
                   },
                   "Mode": 2
                 }
@@ -27929,61 +27820,6 @@
                       "Mode": 2
                     }
                   }
-                },
-                {
-                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-                  "Name": "Rally / Map note",
-                  "Left": 1354.0,
-                  "Top": 697.0,
-                  "Width": 518.0,
-                  "Height": 25.0,
-                  "Visible": true,
-                  "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 500,
-                  "BackgroundColor": "#00FFFFFF",
-                  "IsTextItem": true,
-                  "Font": "Segoe UI",
-                  "FontWeight": "Normal",
-                  "FontSize": 15.0,
-                  "Text": "Map builds as you drive the track",
-                  "TextColor": "#FF96A6B4",
-                  "HorizontalAlignment": 0,
-                  "VerticalAlignment": 1,
-                  "TextWrapping": 0,
-                  "Bindings": {
-                    "TextColor": {
-                      "Formula": {
-                        "JSExt": 1,
-                        "Interpreter": 1,
-                        "Expression": "return a27color(\"#FF96A6B4\");"
-                      },
-                      "Mode": 2
-                    },
-                    "BackgroundColor": {
-                      "Formula": {
-                        "JSExt": 1,
-                        "Interpreter": 1,
-                        "Expression": "return a27color(\"#00FFFFFF\");"
-                      },
-                      "Mode": 2
-                    },
-                    "Text": {
-                      "Formula": {
-                        "JSExt": 1,
-                        "Interpreter": 1,
-                        "Expression": "return a27t(85);"
-                      },
-                      "Mode": 2
-                    },
-                    "Font": {
-                      "Formula": {
-                        "JSExt": 1,
-                        "Interpreter": 1,
-                        "Expression": "return a27font();"
-                      },
-                      "Mode": 2
-                    }
-                  }
                 }
               ],
               "RenderingSkip": 0,
@@ -31008,7 +30844,7 @@
               "VerticalAlignment": 1,
               "TextWrapping": 1,
               "RenderingSkip": 0,
-              "MinimumRefreshIntervalMS": 500,
+              "MinimumRefreshIntervalMS": 100,
               "Bindings": {
                 "Font": {
                   "Formula": {
@@ -31038,15 +30874,7 @@
                   "Formula": {
                     "JSExt": 1,
                     "Interpreter": 1,
-                    "Expression": "return a27color(h2raceBestColor());"
-                  },
-                  "Mode": 2
-                },
-                "FontSize": {
-                  "Formula": {
-                    "JSExt": 1,
-                    "Interpreter": 1,
-                    "Expression": "return h2raceBestLabel().length>30?13:h2raceBestLabel().length>24?14:16;"
+                    "Expression": "return a27color(h2lastLapColor());"
                   },
                   "Mode": 2
                 }
@@ -32523,7 +32351,7 @@
           "Font": "Segoe UI",
           "FontWeight": "Normal",
           "FontSize": 12,
-          "Text": "v1.1.18",
+          "Text": "v1.2.1",
           "TextColor": "#FF96A6B4",
           "HorizontalAlignment": 2,
           "VerticalAlignment": 1,
@@ -32583,7 +32411,7 @@
     "SimHubVersion": "9.13.3",
     "Title": "APEX 27 Full",
     "Author": "Lord-of-the-Bots",
-    "Description": "v1.1.18 / lap prediction / multiclass relative with class rivals / iRating and safety rating / lap and sector timing / analogue RPM, speed and gear / track map / compact fuel and pedal history / flags",
+    "Description": "v1.2.1 / lap prediction / multiclass relative with class rivals / iRating and safety rating / lap and sector timing / analogue RPM, speed and gear / track map / compact fuel and pedal history / flags",
     "ScreenCount": 1.0,
     "InGameScreensIndexs": [
       0
@@ -32617,7 +32445,7 @@
           },
           {
             "Key": "ru",
-            "Label": "Русский"
+            "Label": "Russian"
           },
           {
             "Key": "en",
@@ -32671,7 +32499,7 @@
         "PropertyName": "ApexLanguage",
         "CurrentValue": "auto",
         "DefaultValue": "auto",
-        "Label": "Language / Язык",
+        "Label": "Language",
         "Id": "c62dd05c-cea3-4703-af14-1cb617ec4457"
       },
       {
@@ -32679,21 +32507,21 @@
         "Options": [
           {
             "Key": "compact",
-            "Label": "11 rows — compact / 11 строк — компактно"
+            "Label": "11 rows — compact"
           },
           {
             "Key": "seven",
-            "Label": "7 rows / 7 строк"
+            "Label": "7 rows"
           },
           {
             "Key": "large",
-            "Label": "5 rows — large / 5 строк — крупно"
+            "Label": "5 rows — large"
           }
         ],
         "PropertyName": "ApexTrafficSize",
         "CurrentValue": "compact",
         "DefaultValue": "compact",
-        "Label": "Traffic / Трафик",
+        "Label": "Traffic",
         "Id": "6029ee50-ce0d-4c77-babc-80b7af613c7b"
       },
       {
@@ -32701,17 +32529,17 @@
         "Options": [
           {
             "Key": "pedals",
-            "Label": "Pedals + ABS / Педали + ABS"
+            "Label": "Pedals + ABS"
           },
           {
             "Key": "car",
-            "Label": "Car / tyres / Машина / шины"
+            "Label": "Car / tyres"
           }
         ],
         "PropertyName": "ApexLowerRight",
         "CurrentValue": "pedals",
         "DefaultValue": "pedals",
-        "Label": "Lower right / Справа внизу",
+        "Label": "Lower right",
         "Id": "476674f3-40e0-4ab3-a3cc-d7baf9ca3e34"
       },
       {
@@ -32719,17 +32547,17 @@
         "Options": [
           {
             "Key": "standard",
-            "Label": "Standard / Обычная"
+            "Label": "Standard"
           },
           {
             "Key": "dim",
-            "Label": "Dim / Приглушённая"
+            "Label": "Dim"
           }
         ],
         "PropertyName": "ApexPalette",
         "CurrentValue": "standard",
         "DefaultValue": "standard",
-        "Label": "Palette / Палитра",
+        "Label": "Palette",
         "Id": "e39223d2-f6e4-4078-94ee-0958d8c9bf50"
       },
       {
@@ -32737,16 +32565,16 @@
         "PropertyName": "ApexSessionPanel",
         "CurrentValue": "traffic",
         "DefaultValue": "traffic",
-        "Label": "Practice / warmup panel / Практика и разминка",
+        "Label": "Practice / warmup panel",
         "Id": "99b6d519-5b24-4cce-998f-03023189b089",
         "Options": [
           {
             "Key": "traffic",
-            "Label": "Drivers / Участники"
+            "Label": "Drivers"
           },
           {
             "Key": "timing",
-            "Label": "Lap and sector timing / Круги и секторы"
+            "Label": "Lap and sector timing"
           }
         ]
       }

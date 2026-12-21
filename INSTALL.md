@@ -1,10 +1,10 @@
-# Install APEX 27 · v1.1.18
+# Install APEX 27 · v1.2.1
 
 Requires **SimHub 9.13.3 or newer** on Windows, the included bridge DLL and a working telemetry connection to the game.
 
-This update changes the dashboards only. It uses the existing **Apex27Plugin.dll 1.1.14.0**. If that DLL is already installed, keep it, import the updated dashboard and restart SimHub. The version shown in the dashboard corner should be **v1.1.18**.
+This update changes the dashboards only. It uses the existing **Apex27Plugin.dll 1.1.14.0**. If that DLL is already installed, keep it, import the updated dashboard and restart SimHub. The version shown in the dashboard corner should be **v1.2.1**.
 
-APEX 27 focuses on **iRacing**. Other games have not received the same refinement in this release cycle. Their existing integrations may work with suitable telemetry, but their current behaviour is unverified.
+The dedicated iRacing data source and the bridge version are unchanged. Other games use the telemetry that SimHub receives from the game. A missing opponent list switches the driver panel to lap and sector timing.
 
 ## Import and open
 
@@ -30,7 +30,7 @@ Both variants retain automatic session views, lap prediction, traffic, the field
 
 It sends no driving or pit commands to the simulator. The plugin is required by both dashboard variants even when language selection is manual or another game is used. Only automatic language selection is optional.
 
-The former name, `Apex27LanguagePlugin.dll`, described its original translation role. Since version 1.1.14 the plugin uses `Apex27Plugin.dll` and appears as **APEX 27 bridge** in SimHub. When upgrading from a version before 1.1.14, update the DLL and dashboard together: older dashboard packages reference the old assembly and property names. Do not merely rename the old DLL. Existing clean records in `PluginsData/APEX27/clean-laps.json` are retained. Dashboard and DLL versions are independent: dashboard 1.1.18 uses DLL 1.1.14.0.
+The former name, `Apex27LanguagePlugin.dll`, described its original translation role. Since version 1.1.14 the plugin uses `Apex27Plugin.dll` and appears as **APEX 27 bridge** in SimHub. When upgrading from a version before 1.1.14, update the DLL and dashboard together. Older dashboard packages reference the old assembly and property names. Do not merely rename the old DLL. Existing clean records in `PluginsData/APEX27/clean-laps.json` are retained. The dashboard and DLL have independent versions.
 
 1. Close SimHub.
 2. Remove `Apex27LanguagePlugin.dll` if present, then copy only `Apex27Plugin.dll` from the release's `plugins` folder into the SimHub installation folder, beside `SimHubWPF.exe`. Do not copy the entire `plugins` folder.
@@ -50,16 +50,26 @@ Pedal colours are green for throttle, red for brake and blue for clutch. The ABS
 
 In circuit views, both variants give pedal history an 800-pixel-wide panel below the map and fuel information. The graph uses the original 4thMonitor chart: three overlaid native SimHub traces with 400 points per channel and a scale in 20% steps. It reads SimHub’s Throttle, Brake and Clutch properties. Its time span depends on the incoming update rate. The colours follow the APEX palette; ABS remains a separate current-state indicator.
 
-Practice and qualifying automatically replace race-focused information with lap and sector timing. Race and practice views show three separate records: **ALL-TIME BEST · CLEAN**, **SESSION · ALL LAPS**, and **SESSION · CLEAN**. The inclusive session best may come from game timing or an observed completed lap, including a lap with detected errors. In iRacing, completed session records are retained through a temporary telemetry interruption and restored when the same session resumes. A new session or a session-time rewind starts a new session history.
+Practice and qualifying put lap and sector timing first. In iRacing, **ALL-TIME BEST · CLEAN**, **SESSION · ALL LAPS** and **SESSION · CLEAN** are separate. A completed lap with mistakes can count towards the inclusive session best. Completed iRacing session records survive a brief telemetry interruption. A new session or a session-time rewind starts a new session history.
 
 For iRacing, clean records require a complete continuously observed lap with no detected incident or invalidation; pit laps and interrupted observations are excluded. Clean records use this observation-based classification, not an official iRacing validity verdict. A 0x contact can invalidate a lap without increasing the incident counter. Historical SimHub times without validity evidence are not imported as clean records. Personal clean records are kept separately per car and track configuration in `PluginsData/APEX27/clean-laps.json`; the bridge saves a new record in the background. A personal record stays blank until a suitable clean completion has been observed. Replays do not update this personal history.
 
 The main iRacing delta compares against the all-time best, using the valid game delta or a paired all-time reference and delta from SimHub. A session-best delta is not substituted when this reference is unavailable. **PREDICTED LAP** uses an available reference trace or a paired reference and delta from SimHub. It can use a record from a previous session. If these are unavailable, a valid iRacing session-best delta and its matching session-best time supply the prediction. If no usable pair exists, prediction stays blank; an absolute predicted time is not calculated by adding an iRacing delta to an unrelated record. Prediction and the all-time delta may use different references.
 
+In the race view, **LAST** turns amber when the dashboard detects an invalid lap and can match it to the displayed time. A neutral label also covers missing validity information. The session records are independent of this indicator.
+
+## Other simulators
+
+- Use the game's telemetry setup in SimHub. For Assetto Corsa Competizione, enable Broadcast data for the opponent list. Live ranking is used only when every car matches and the positions form a complete order. Otherwise the dashboard follows SimHub classification.
+- In Automobilista 2, the dashboard can read the UDP session state when the session name is missing. In the F1 games, a team name does not create a separate class.
+- A delta uses a matching reference lap and is labelled accordingly. The personal best can come from SimHub's history. An observed clean session best requires continuous validity information and a completed lap time. If either is missing, the clean record stays blank.
+- Penalties and pit windows appear above the race records when available. In RaceRoom and Le Mans Ultimate, **VE** shows virtual energy when supplied. Check it separately from the fuel estimate. The dashboard skips the finish estimate when a timed race has no usable countdown.
+- Full can show red flags and full-course cautions from SimHub, plus F1 safety car and virtual safety car signals. Availability depends on the game and adapter version.
+
 ## Missing information
 
 - Check the game's telemetry connection in SimHub if the dashboard stays in its waiting state.
-- A track map needs geometry saved, loaded or generated by SimHub. An unknown or unsupported track can show tyre information or lap progress instead. Assetto Corsa EVO uses an available-telemetry card.
+- A track map needs geometry saved, loaded or generated by SimHub. In Assetto Corsa EVO the adapter must also enable the map. A map and a driver list can be available independently.
 - Fuel predictions need usable consumption data. Forza shows fuel as a percentage without refuelling-volume or per-lap consumption estimates.
 - Sector timing depends on the game's data. Sector deltas compare each sector with its own fastest valid sector in the current session. Live sector delta needs the matching reference trace recorded while the dashboard is open; its first-sector timer starts at the lap start. A dash is shown until that reference is available. Missing times and deltas appear as a dash.
 - The field ribbon and nearby traffic need opponent data. Individual flags need participant-specific telemetry; a missing flag is left blank.
@@ -69,10 +79,10 @@ The main iRacing delta compares against the all-time best, using the valid game 
 - iRacing field size and mean iRating use all entries in the SDK roster, including cars in the garage, pits and entries no longer on track. Spectators and the pace car are excluded. Mean iRating is hidden when participant ratings are incomplete.
 - The footer uses a supplied countdown for the current phase. Lap-limited races show laps and an approximate time based on the leader's last lap when no timer is supplied. Gridding and formation show a supplied pre-start countdown when available. Without a supplied countdown, GRID shows **WAITING FOR START**. The native iRacing grid countdown may be unavailable through telemetry; elapsed waiting time is not used as a substitute. A recorded countdown is labelled **REPLAY**; unavailable replay timing stays blank.
 - The current lap clock is hidden after leaving the car or returning to the menu; in iRacing it is also hidden during tow, replay or unavailable telemetry. While the car is on track, an explicit pause or a stopped simulation clock/tick holds the last observed lap time. On resuming, simulation time advances the clock without adding the observed pause duration. A stationary car is still timed while the simulation runs.
-- Race classification and session timing continue while the session is running. The dashboard checks for current telemetry on a 16 ms cadence and builds the table from one packet, keeping its rows and rating estimates together. Table rows, map data and field ribbon refresh every 500 ms. Gap text refreshes every 100 ms for the car assigned to each cached row, without rebuilding the whole table at that rate. This is the binding cadence, not a guarantee that incoming telemetry matches the in-game display at every tenth of a second. Speed, RPM, gear and pedal bindings have no added refresh delay; their actual frame rate depends on SimHub, the incoming feed and rendering workload. A stalled or mismatched direct stream is not replaced with an older retained packet.
+- In iRacing, classification and timing continue while the session is running. APEX checks the current packet on a 16 ms cadence. Table rows, map labels and field ribbon use a 500 ms interval. Gaps refresh every 100 ms against the car assigned to each row. Speed, RPM, gear and pedals have no added delay. Actual updates depend on the source and SimHub rendering.
 - After the finish, the current SDK session countdown takes priority over a retained race clock in SimHub. The remaining session time is shown in the header and footer when supplied by iRacing. Without a positive SDK countdown after the finish, the dashboard shows waiting for finishers or session end; it never falls back to laps remaining or a stale race clock.
 - The ribbon shows sector boundaries and S1/S2/S3 labels at the supplied iRacing SplitTimeInfo positions, with the original overlay's optional IRacingExtraProperties sector data as a fallback. No evenly spaced sectors are invented when neither source is available. Ribbon circles stay at their track coordinates. Closely spaced cars overlap in race-position order; no artificial horizontal spacing is added. Opponent circles are 28 px and your blue circle is 33 px, matching the map markers; pit circles are amber.
-- The driver table shows cars ahead with a positive unsigned gap and cars behind with a minus sign. It has one main gap field; the secondary grey interval is removed. Lap differences remain visible as signed lap counts.
+- The driver table shows cars ahead with a positive unsigned gap and cars behind with a minus sign. Long intervals scale to fit the gap column. Lap differences remain visible as signed lap counts. A blank status below a driver name is normal for nearby traffic.
 
 [Report technical issues on GitHub](https://github.com/Lord-of-the-Bots/apex27/issues) so they can be investigated and fixed. Include the game, SimHub version, dashboard variant and steps to reproduce. Suggestions for information, layout and element sizes are welcome on GitHub, Reddit or in the comments.
 

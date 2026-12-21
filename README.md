@@ -4,9 +4,11 @@ A free SimHub dashboard for a dedicated 16:9 fourth monitor. The 1920 × 1080 la
 
 [Download](https://github.com/Lord-of-the-Bots/apex27/releases/latest) · [Installation](INSTALL.md) · [Report a bug or suggest a change](https://github.com/Lord-of-the-Bots/apex27/issues)
 
-**iRacing is the focus of this release.** Current changes cover lap timing, record retention and clock readability. Other games have not received the same refinement in this release cycle. Their existing integrations may work where suitable telemetry is available, but their current behaviour is unverified.
+**Version 1.2.1** extends the traffic and timing views to more SimHub data sources. The dashboard keeps the dedicated iRacing calculations and uses the existing APEX 27 bridge. If a game supplies lap timing without an opponent list, the timing panel takes the place of the driver table.
 
-The previews below show the current dashboard rendered by SimHub with demonstration data. They illustrate the interface and are not captures from a live race.
+The race view highlights **LAST** in amber when it detects an invalid lap and the time matches the last completed lap. The driver table keeps status labels for leaders, class rivals and lap differences. Long gaps scale to fit the selected row size.
+
+The previews show the SimHub interface with demonstration data.
 
 ![APEX 27](assets/standard-race.png)
 
@@ -22,7 +24,7 @@ Both variants retain automatic session views, lap prediction, the field ribbon, 
 ## Features
 
 - **Full driving instruments:** an analogue tachometer, speed and gear in the upper-right panel, with general flags in the top row. Both variants support pit speed information when available.
-- **Lap timing:** current, previous and predicted lap times, plus separate all-time personal clean, session inclusive and session clean records. The current iRacing lap clock holds while simulation time or its tick is stopped and is hidden outside the car or during tow. Completed session records survive temporary telemetry interruptions. The main iRacing delta uses an available valid all-time reference without waiting for a new session lap; prediction uses an available SimHub reference or a matching valid iRacing session-best time and delta. Clean records are based on continuously observed laps; they are not an official validity verdict.
+- **Lap timing** shows the current, previous and predicted laps, the reference for the delta and separate personal and session bests. In iRacing the lap clock holds when simulation time stops and hides outside the car or during tow. Completed iRacing session records survive brief telemetry interruptions. Clean records require a continuously observed lap with no detected incident or invalidation.
 - **Practice and qualifying:** a large current lap with prediction and live delta below, alongside the three best-lap records. Sector deltas compare each sector with its independent best in the current session.
 - **Multiclass traffic:** the closest rivals ahead and behind in your class occupy fixed table rows, with nearby track traffic and your car between them. Each row has one gap field: race gaps for fixed class rivals and track intervals for nearby traffic. Choose eleven compact rows, seven rows or five rows with larger text. Practice and warmup can show the driver table or the detailed timing view.
 - **Field overview:** a bottom ribbon shows cars around the lap when opponent track positions are available. Numbered circles sit at their actual track coordinates on a single rail. Opponents are drawn from last to first place; your larger blue circle is drawn on top. Pit circles are amber. The table includes each driver's last completed lap and individual flags when supplied by the game.
@@ -36,23 +38,29 @@ Both variants retain automatic session views, lap prediction, the field ribbon, 
 
 ## Games and telemetry
 
-The current refinement and optimization work targets **iRacing**. Existing handling also covers Gran Turismo 7, Assetto Corsa, Assetto Corsa Competizione, Assetto Corsa EVO, Assetto Corsa Rally, Le Mans Ultimate, rFactor 2, Automobilista 2, RaceRoom, F1, DiRT Rally and EA WRC. These other integrations have not been verified in this release cycle. Available panels follow the telemetry supplied by each game.
+**iRacing** uses the bridge's live telemetry and has its own rules for the grid, tow, live positions, finish and clean personal records. **Other simulators** use SimHub's timing and classification data. The dashboard reads one field snapshot for the table and ribbon. It checks the driver's identity before refreshing a gap. When the leaderboard changes and a driver can no longer be identified, the interval stays blank until the row refreshes.
+
+Outside iRacing, the delta label identifies the available reference. An all-time best may come from SimHub's history. The session best includes completed laps with mistakes. The observed clean time requires a full lap with a supplied time and continuous validity information. Missing validity data leaves that record blank.
 
 Panels use the information received by SimHub; the included bridge also reads the local iRacing telemetry feed directly for current race data. Missing times and deltas are shown as a dash. Fuel estimates require usable consumption data. Track maps require geometry saved, loaded or generated by SimHub from telemetry; a missing map does not necessarily indicate a dashboard problem.
 
 Sector references are the independent fastest valid sectors of the current session. Live comparison uses a matching trace recorded while the dashboard is open; **≈** marks interpolation between telemetry samples. The first sector starts at lap time zero. Until a matching valid-lap trace is available, live sector delta shows a dash and a recording notice. Missing sector telemetry does not prevent available lap times from being shown.
 
-In multiclass races, other classes are dimmed. Cars a lap ahead are red; cars a lap behind are blue. Row labels use `+1 lap` for a car ahead and `−1 lap` for a car behind. After your finish, lap colours use the race results or recorded finish crossings rather than cooldown movement. Fixed class rivals use race gaps, including whole-lap differences such as `1L`; nearby traffic uses track intervals. Mean iRating includes all eligible roster entries, including cars in the pits or no longer on track, and is hidden if participant ratings are incomplete.
+In multiclass races, other classes are dimmed. A car one lap ahead appears in red with `+1 lap`. A car one lap behind appears in blue with `−1 lap`. In iRacing, lap colours after the finish use results or recorded finish crossings. Fixed class rivals use race gaps, including whole-lap differences such as `1L`. Nearby traffic uses track intervals. Mean iRating includes all eligible roster entries, including cars in the pits or no longer on track, and is hidden when ratings are incomplete.
 
 Individual iRacing flags appear only when the corresponding telemetry is available. A yellow flag is a warning for a participant or their area, not an identification of a crashed car. A session-wide flag is not copied to every participant.
 
-Game-specific behaviour includes:
+### Game-specific telemetry
 
-- **Gran Turismo 7:** position and field size appear in the top row with SimHub 9.13 or newer. These values do not provide an opponent list or determine the session type.
-- **F1 2017:** the table shows neighbouring race positions; physical track intervals are not shown.
-- **Forza:** fuel is shown as a tank percentage, without refuelling-volume or per-lap consumption calculations.
-- **Assetto Corsa EVO:** a card of available telemetry replaces the unsupported track map.
-- **Rally:** panels follow the available stage telemetry. Full includes RPM, speed and gear; both variants retain pedal history.
+- **Assetto Corsa Competizione** uses Broadcast live positions during a race when every car can be matched and positions are unique. Incomplete data, replays and finish screens use SimHub classification.
+- **Automobilista 2** can use the UDP session state to identify a race when the session name is missing.
+- **RaceRoom, Le Mans Ultimate and rFactor 2** show available penalties and pit information above the lap records. RaceRoom and LMU can display virtual energy (VE) beside the fuel heading. The fuel panel shows the margin once and indicates that it covers physical fuel only.
+- **F1** treats teams as competitors in a single field. Full can display safety car and virtual safety car signals.
+- **Gran Turismo 7** shows position and field size in the top row when supplied. These values alone do not identify opponents or the session type.
+- **F1 2017** lists neighbouring race positions and omits physical track intervals.
+- **Forza** shows fuel as a tank percentage and omits refuelling volume and per-lap consumption.
+- **Assetto Corsa EVO** can display a map when the adapter enables it. A map can be available even without a driver table.
+- **Rally** panels follow the available stage telemetry. Full includes RPM, speed and gear. Both variants retain pedal history.
 
 Previews labelled **SimHub / Demo track** use SimHub's built-in demonstration map.
 
@@ -76,7 +84,7 @@ Requires **SimHub 9.13.3 or newer** on Windows and the included `Apex27Plugin.dl
 
 Download and extract the **APEX27 ZIP** from the latest release. It contains both dashboards, the required plugin and installation instructions.
 
-Version **1.1.18** updates the dashboards and retains **Apex27Plugin.dll 1.1.14.0**. If that DLL is already installed, import the updated dashboard and restart SimHub; no DLL replacement is needed.
+Version **1.2.1** uses **Apex27Plugin.dll 1.1.14.0**. If the DLL is already installed, import the updated dashboard and restart SimHub.
 
 For a first installation or an upgrade from before 1.1.14, close SimHub, remove the old `Apex27LanguagePlugin.dll` if present, then copy `plugins/Apex27Plugin.dll` beside `SimHubWPF.exe`. Do not keep both plugins installed. Restart SimHub and enable **APEX 27 bridge**, then import either file from `dashboards`. Open the updated dashboard on your 16:9 display. See [INSTALL.md](INSTALL.md) for details.
 
